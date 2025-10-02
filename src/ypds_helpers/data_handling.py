@@ -6,6 +6,7 @@ from typing import Optional, Union, cast
 
 import numpy as np
 import pandas as pd
+import phik
 
 from .helpers import dispmay_item
 from .globals import translator

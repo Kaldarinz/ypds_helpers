@@ -3,7 +3,7 @@
 # SPDX-License-Identifier: MIT
 
 from functools import partial
-from typing import Literal, Union
+from typing import Literal, Union, Callable
 
 import numpy as np
 import pandas as pd
@@ -166,6 +166,7 @@ def grid_search(
     X_train: pd.DataFrame,
     y_train: Union[pd.DataFrame, np.ndarray],
     model: str,
+    scoring: Union[Callable, str] = 'roc_auc',
     cv_method: Union[TimeSeriesSplit, int, None] = None,
     n_jobs: int = -1,
 ) -> None:
@@ -175,7 +176,7 @@ def grid_search(
 
 
     gs_kwargs = {
-        "scoring": "f1",
+        "scoring": scoring,
         "cv": cv_method if cv_method else 5,
         "n_jobs": n_jobs,
         "verbose": 1,

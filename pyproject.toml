@@ -21,9 +21,10 @@ classifiers = [
 dependencies = [
   "pandas",
   "numpy",
-  "seaborn",
   "scikit-learn",
-  "matplotlib"
+  "seaborn",
+  "matplotlib",
+  "phik"
 ]
 
 [project.urls]
