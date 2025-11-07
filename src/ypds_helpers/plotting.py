@@ -142,6 +142,8 @@ def plot_numeric(
         axs = subfigs[i].subplots(1, 2)
         if len(title) == 0 and len(num_cols) != 0:
             subfigs[i].suptitle(f"Распределение {col}")
+        elif len(num_cols) > 1:
+            subfigs[i].suptitle(col)
         plot_hist(
             df, col, axs[0], hue, annotate=False, normalize=normalize, kde=kde, **kwargs
         )
@@ -228,7 +230,8 @@ def plot_cats(
             )
             x_min, x_max = axs[i].get_xlim()
             axs[i].set_xlim(x_min, x_max + (x_max - x_min) * 0.25)
-        axs[i].set_title(f"Распределение {col}", fontsize=14)
+        if len(cat_cols) > 1:
+            axs[i].set_title(f"Распределение {col}", fontsize=14)
         axs[i].set_xlabel("")
         axs[i].set_ylabel("")
         axs[i].xaxis.set_major_formatter(ticker.StrMethodFormatter("{x:,.0f}"))
